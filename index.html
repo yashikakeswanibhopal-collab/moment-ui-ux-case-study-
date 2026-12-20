@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOMENT | Postpartum Mental Wellness App</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: #34264c;
+      background: #fcfaff;
+      line-height: 1.7;
+    }
+
+    :root {
+      --purple: #7951a8;
+      --dark: #382653;
+      --lavender: #eee5fa;
+      --pink: #f4dff0;
+      --light: #fcfaff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 18px #3826530d;
+    }
+
+    .brand {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--purple);
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 700;
+    }
+
+    .hero {
+      min-height: 590px;
+      padding: 90px 9%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 45px;
+      background: linear-gradient(135deg, #f2eafa, #fceefa);
+    }
+
+    .hero-content {
+      max-width: 590px;
+    }
+
+    .tag {
+      color: var(--purple);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 6vw, 76px);
+      line-height: 1.08;
+      color: var(--dark);
+      margin: 18px 0;
+    }
+
+    h1 span {
+      color: var(--purple);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #655775;
+      max-width: 510px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--purple);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 800;
+      margin-top: 25px;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    .hero-art {
+      width: 310px;
+      min-width: 240px;
+      height: 310px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #d8c2ef, #f6d9ed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px #7951a822;
+    }
+
+    .hero-art img {
+      width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+    }
+
+    section {
+      padding: 85px 9%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+      color: #766b83;
+    }
+
+    .about {
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .about p {
+      font-size: 18px;
+      color: #6c6078;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 10px 35px #3826530d;
+      transition: .3s;
+      border: 1px solid #f0e8f8;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px #7951a822;
+    }
+
+    .card .emoji {
+      font-size: 38px;
+    }
+
+    .card h3 {
+      margin: 15px 0 8px;
+      color: var(--purple);
+      font-size: 22px;
+    }
+
+    .card p {
+      color: #766b83;
+    }
+
+    .screens {
+      background: #f4effa;
+    }
+
+    .preview {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      border-radius: 28px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 12px 40px #38265312;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .tabs button {
+      border: 0;
+      border-radius: 25px;
+      padding: 11px 20px;
+      background: #eee5fa;
+      color: var(--dark);
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tabs button.active {
+      background: var(--purple);
+      color: white;
+    }
+
+    .screen-content {
+      min-height: 150px;
+      padding: 35px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f8efff, #fff1f8);
+    }
+
+    .screen-content h3 {
+      font-size: 25px;
+      color: var(--purple);
+      margin-bottom: 10px;
+    }
+
+    .journey {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .step {
+      padding: 22px 25px;
+      margin: 18px 0;
+      background: white;
+      border-left: 5px solid var(--purple);
+      border-radius: 12px;
+      box-shadow: 0 5px 20px #3826530a;
+    }
+
+    .step h3 {
+      color: var(--purple);
+      margin-bottom: 5px;
+    }
+
+    .pdf-section {
+      text-align: center;
+      background: linear-gradient(135deg, #eee5fa, #fceefa);
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: #766b83;
+      background: white;
+    }
+
+    @media (max-width: 750px) {
+      nav {
+        padding: 15px 5%;
+      }
+
+      nav a {
+        margin-left: 10px;
+        font-size: 13px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7%;
+      }
+
+      .hero-art {
+        width: 240px;
+        height: 240px;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="brand">MOMENT.</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#design">Design</a>
+      <a href="#case-study">Case Study</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="tag">UI/UX Design Case Study</div>
+      <h1>A little care for <span>every moment.</span></h1>
+      <p>
+        MOMENT is a postpartum mental wellness app designed
+        to support new mothers through emotional well-being,
+        daily routines and meaningful connections.
+      </p>
+      <a href="#about" class="btn">Explore the Project</a>
+    </div>
+
+    <div class="hero-art">
+      <img src="moment-logo.png" alt="MOMENT mother and child logo">
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="about">
+      <div class="tag">The Story Behind MOMENT</div>
+      <h2 class="section-title">About the Project</h2>
+      <p>
+        Motherhood is a beautiful journey, but the postpartum
+        phase can also bring emotional and mental challenges.
+        MOMENT aims to create a gentle, supportive digital
+        space where mothers can check in with themselves,
+        organise their day and feel less alone.
+      </p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="tag" style="text-align:center">What MOMENT Offers</div>
+    <h2 class="section-title">Designed Around Her Needs</h2>
+    <p class="section-subtitle">
+      Three thoughtful pillars that make everyday postpartum
+      experiences feel more supported.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">🌷</div>
+        <h3>Mental Wellness</h3>
+        <p>
+          Mood check-ins and emotional wellness activities
+          that encourage mothers to pause and understand
+          how they are feeling.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">☁️</div>
+        <h3>Daily Planner</h3>
+        <p>
+          A simple way to organise everyday tasks,
+          build gentle routines and make space
+          for self-care.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">💜</div>
+        <h3>Support System</h3>
+        <p>
+          A supportive space that reminds mothers
+          they are not alone in their motherhood journey.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screens" id="design">
+    <div class="tag" style="text-align:center">Explore the Experience</div>
+    <h2 class="section-title">Inside MOMENT</h2>
+    <p class="section-subtitle">
+      Explore a few concepts from the app experience.
+    </p>
+
+    <div class="preview">
+      <div class="tabs">
+        <button class="active" onclick="showScreen('welcome', this)">Welcome</button>
+        <button onclick="showScreen('home', this)">Homepage</button>
+        <button onclick="showScreen('mood', this)">Mood Log</button>
+        <button onclick="showScreen('selfcare', this)">Self Care</button>
+      </div>
+
+      <div class="screen-content" id="screenContent">
+        <h3>Welcome to MOMENT 💜</h3>
+        <p>A little space for you, your feelings and your well-being.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag" style="text-align:center">Behind the Design</div>
+    <h2 class="section-title">Design Journey</h2>
+    <p class="section-subtitle">
+      A thoughtful process focused on empathy, clarity and comfort.
+    </p>
+
+    <div class="journey">
+      <div class="step">
+        <h3>01. Understanding</h3>
+        <p>Exploring postpartum experiences and identifying the need for emotional support.</p>
+      </div>
+
+      <div class="step">
+        <h3>02. Concept & Strategy</h3>
+        <p>Building the idea around mental wellness, daily planning and support.</p>
+      </div>
+
+      <div class="step">
+        <h3>03. Visual Direction</h3>
+        <p>Using soft lavender, lilac and purple tones to create a calm visual identity.</p>
+      </div>
+
+      <div class="step">
+        <h3>04. UI Design</h3>
+        <p>Creating a simple and approachable interface with friendly typography and clear layouts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pdf-section" id="case-study">
+    <div class="tag">Explore the Full Project</div>
+    <h2 class="section-title">Want to See More?</h2>
+    <p class="section-subtitle">
+      Explore the complete MOMENT UI/UX case study,
+      including the detailed project presentation.
+    </p>
+    <a class="btn" href="moment-case-study.pdf" target="_blank">
+      View Full Case Study ↗
+    </a>
+    <br>
+    <a class="btn" href="moment-case-study.pdf" download>
+      Download PDF ↓
+    </a>
+  </section>
+
+  <footer>
+    <div class="brand">MOMENT.</div>
+    <p>Designed with care, for every moment of motherhood.</p>
+    <p>UI/UX Design Portfolio Project</p>
+  </footer>
+
+  <script>
+    function showScreen(screen, button) {
+      const content = document.getElementById("screenContent");
+
+      const screens = {
+        welcome: {
+          title: "Welcome to MOMENT 💜",
+          text: "A little space for you, your feelings and your well-being."
+        },
+        home: {
+          title: "Your Daily Space 🌷",
+          text: "Check in with yourself, plan your day and take one moment at a time."
+        },
+        mood: {
+          title: "How are you feeling today? ☁️",
+          text: "Your feelings matter. Take a moment to notice and record your mood."
+        },
+        selfcare: {
+          title: "A Moment for You ✨",
+          text: "Take a gentle pause. Breathe, rest and remember to care for yourself too."
+        }
+      };
+
+      content.innerHTML =
+        "<h3>" + screens[screen].title + "</h3>" +
+        "<p>" + screens[screen].text + "</p>";
+
+      document.querySelectorAll(".tabs button").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
